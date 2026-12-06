@@ -1,0 +1,47 @@
+name: Publish Mangrovex specimen
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'specimen/**'
+      - '.github/workflows/pages.yml'
+      - '.github/scripts/build-pages.sh'
+      - 'OFL.txt'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: mangrovex-pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Prepare the specimen and its fonts
+        run: |
+          curl --fail --location --retry 3 --output mangrovex-release.zip \
+            https://github.com/mangrovex/mangrovex-typeface/releases/download/v0.1.0/Mangrovex-v0.1.0-final-con-simbolos.zip
+          bash .github/scripts/build-pages.sh mangrovex-release.zip _site
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/deploy-pages@v4
+        id: deployment

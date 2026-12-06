@@ -2,6 +2,8 @@
 
 Familia tipográfica derivada de Montserrat Alternates. Diseño derivado de **Manuel Vega Ulloa**. Los créditos originales se conservan y el proyecto se distribuye bajo [SIL Open Font License 1.1](OFL.txt).
 
+[Ver el espécimen en GitHub Pages](https://mangrovex.github.io/mangrovex-typeface/) para explorar las 18 variantes y copiar los dos símbolos.
+
 ## Estado
 
 Mangrovex incluye nueve pesos y sus cursivas en TTF, OTF y WOFF2. La `N` amplía la forma de la `n` y las letras `e`, `v` y `x` proceden del original de cada estilo.
