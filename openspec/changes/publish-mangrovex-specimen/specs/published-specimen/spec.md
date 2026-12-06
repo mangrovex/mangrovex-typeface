@@ -20,3 +20,7 @@ El repositorio MUST publicar el espécimen de Mangrovex v0.1.0 en GitHub Pages y
 #### Scenario: COMP-023 Texto personalizado
 - **WHEN** se edita el campo de texto del espécimen
 - **THEN** las 18 muestras se actualizan en el momento y conservan ambos símbolos junto al texto
+
+#### Scenario: COMP-024 Tamaño compartido
+- **WHEN** se cambia el tamaño con el deslizador
+- **THEN** las 18 muestras y sus símbolos cambian al mismo tamaño en píxeles, con la recta y la cursiva de cada peso en la misma fila
