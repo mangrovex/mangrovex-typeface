@@ -11,6 +11,9 @@
     body { margin:0; background:var(--paper); color:var(--ink); font-family:system-ui,sans-serif; }
     main { max-width:1100px; margin:auto; padding:4vw; }
     header { border-bottom:2px solid var(--ink); padding-bottom:2rem; }
+    .download-link { display:inline-flex; align-items:center; min-height:44px; padding:.5rem 1rem; border:2px solid var(--ink); border-radius:.4rem; background:var(--ink); color:var(--paper); font-weight:650; text-decoration:none; }
+    .download-link:hover { background:var(--paper); color:var(--ink); }
+    .download-link:focus-visible { outline:2px solid var(--ink); outline-offset:4px; }
     h1,.mangrovex { font-family:Mangrovex,sans-serif; }
     h1 { font-size:clamp(4rem,14vw,10rem); line-height:.8; margin:.4em 0 .2em; }
     .glyphs { font-family:Mangrovex; font-size:clamp(5rem,18vw,13rem); line-height:1; letter-spacing:.02em; }
@@ -21,7 +24,12 @@
   </style>
 </head>
 <body><main>
-  <header><small>v0.1.0 · 18 variantes</small><h1>Mangrovex</h1><p>Diseño derivado de Manuel Vega Ulloa</p></header>
+  <header>
+    <small>v0.1.0 · 18 variantes</small>
+    <h1>Mangrovex</h1>
+    <p>Diseño derivado de Manuel Vega Ulloa</p>
+    <a class="download-link" href="https://github.com/mangrovex/mangrovex-typeface/releases/download/v0.1.0/Mangrovex-v0.1.0-final-con-simbolos.zip">Descargar Mangrovex v0.1.0 (ZIP)</a>
+  </header>
   <section><h2>Glifos estructurales</h2><div class="glyphs">mwMWnNu</div></section>
   <section><h2>Símbolos</h2>
     <p><span class="mangrovex" style="font-size:4rem">&#xE000;</span> Árbol de circuitos · U+E000 <button type="button" data-symbol="&#xE000;">Copiar</button></p>
