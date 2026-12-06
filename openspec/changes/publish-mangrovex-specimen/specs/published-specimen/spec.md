@@ -11,3 +11,8 @@ El repositorio MUST publicar el espécimen de Mangrovex v0.1.0 en GitHub Pages y
 #### Scenario: COMP-021 Descarga del paquete oficial
 - **WHEN** se activa la descarga en la cabecera del espécimen
 - **THEN** se descarga el ZIP del release v0.1.0 con las 18 variantes y los dos símbolos
+
+#### Scenario: COMP-022 Comparación por peso
+- **WHEN** se abre la comparación de la familia
+- **THEN** se muestran nueve filas con la recta y la cursiva de cada peso lado a lado
+- **AND** las 18 muestras componen `mangrovex` seguido de U+E000 y U+E001 con su propia fuente
