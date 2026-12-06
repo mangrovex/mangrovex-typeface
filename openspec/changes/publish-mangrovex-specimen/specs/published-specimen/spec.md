@@ -24,3 +24,8 @@ El repositorio MUST publicar el espécimen de Mangrovex v0.1.0 en GitHub Pages y
 #### Scenario: COMP-024 Tamaño compartido
 - **WHEN** se cambia el tamaño con el deslizador
 - **THEN** las 18 muestras y sus símbolos cambian al mismo tamaño en píxeles, con la recta y la cursiva de cada peso en la misma fila
+
+#### Scenario: COMP-025 Espaciado compartido
+- **WHEN** se ajusta el deslizador de espacio entre letras
+- **THEN** las 18 muestras aplican el mismo ajuste relativo al tamaño del texto y ambos símbolos conservan su separación
+- **AND** el valor inicial es 0 %

@@ -36,7 +36,7 @@
     .family-table th:first-child { width:9rem; }
     .family-table tbody tr:nth-child(odd) { background:rgba(19,36,29,.06); }
     .family-sample { display:block; font-size:var(--preview-size, 36px); line-height:1.35; }
-    .family-preview-text { white-space:pre-wrap; overflow-wrap:anywhere; }
+    .family-preview-text { white-space:pre-wrap; overflow-wrap:anywhere; letter-spacing:var(--preview-tracking, 0em); }
     .family-marks { display:inline-block; white-space:nowrap; margin-inline-start:.5em; }
     .family-preview-text:empty + .family-marks { margin-inline-start:0; }
     .family-sample[data-loading] { visibility:hidden; }
@@ -60,6 +60,13 @@
         <output class="preview-size-value" id="preview-size-value" for="preview-size">36 px</output>
       </div>
       <input class="preview-size-range" id="preview-size" type="range" min="16" max="80" step="1" value="36">
+    </div>
+    <div class="preview-size">
+      <div class="preview-size-heading">
+        <label class="preview-label" for="preview-tracking">Espacio entre letras</label>
+        <output class="preview-size-value" id="preview-tracking-value" for="preview-tracking">0 %</output>
+      </div>
+      <input class="preview-size-range" id="preview-tracking" type="range" min="-8" max="20" step="1" value="0">
     </div>
     <div class="family-scroll" role="region" aria-labelledby="family-title" tabindex="0">
       <table class="family-table" aria-labelledby="family-title">
@@ -101,6 +108,17 @@
   }
   sizeInput.addEventListener('input', updateSize);
   updateSize();
+  const trackingInput = document.querySelector('#preview-tracking');
+  const trackingOutput = document.querySelector('#preview-tracking-value');
+  function updateTracking() {
+    const tracking = Number(trackingInput.value);
+    const label = (tracking > 0 ? '+' : '') + tracking + ' %';
+    family.style.setProperty('--preview-tracking', tracking / 100 + 'em');
+    trackingOutput.value = label;
+    trackingInput.setAttribute('aria-valuetext', label + ' del tamaño del texto');
+  }
+  trackingInput.addEventListener('input', updateTracking);
+  updateTracking();
   const previews = [];
   previewInput.addEventListener('input', () => {
     for (const preview of previews) preview.textContent = previewInput.value;
