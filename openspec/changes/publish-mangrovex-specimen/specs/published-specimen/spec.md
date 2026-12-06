@@ -15,4 +15,8 @@ El repositorio MUST publicar el espécimen de Mangrovex v0.1.0 en GitHub Pages y
 #### Scenario: COMP-022 Comparación por peso
 - **WHEN** se abre la comparación de la familia
 - **THEN** se muestran nueve filas con la recta y la cursiva de cada peso lado a lado
-- **AND** las 18 muestras componen `mangrovex` seguido de U+E000 y U+E001 con su propia fuente
+- **AND** las 18 muestras componen el texto inicial `mangrovex` seguido de U+E000 y U+E001 con su propia fuente
+
+#### Scenario: COMP-023 Texto personalizado
+- **WHEN** se edita el campo de texto del espécimen
+- **THEN** las 18 muestras se actualizan en el momento y conservan ambos símbolos junto al texto

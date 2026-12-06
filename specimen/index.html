@@ -22,12 +22,18 @@
     .sizes p { margin:.3em 0; }
     .family-scroll { overflow-x:auto; }
     .family-scroll:focus-visible { outline:2px solid var(--ink); outline-offset:4px; }
+    .preview-label { display:block; font-weight:650; margin-bottom:.35rem; }
+    .preview-input { width:min(100%, 36rem); min-height:44px; margin-bottom:1.1rem; padding:.5rem .75rem; border:1px solid var(--ink); border-radius:.35rem; background:transparent; color:var(--ink); font:inherit; }
+    .preview-input:focus-visible { outline:2px solid var(--ink); outline-offset:3px; }
     .family-table { width:100%; min-width:660px; border-collapse:collapse; table-layout:fixed; text-align:left; }
     .family-table th, .family-table td { padding:.75rem; }
     .family-table thead th { border-bottom:2px solid var(--ink); }
     .family-table th:first-child { width:9rem; }
     .family-table tbody tr:nth-child(odd) { background:rgba(19,36,29,.06); }
-    .family-sample { font-size:clamp(1.45rem,3.3vw,2.55rem); line-height:1.35; white-space:nowrap; }
+    .family-sample { display:block; font-size:clamp(1.45rem,3.3vw,2.55rem); line-height:1.35; }
+    .family-preview-text { white-space:pre-wrap; overflow-wrap:anywhere; }
+    .family-marks { display:inline-block; white-space:nowrap; margin-inline-start:.5em; }
+    .family-preview-text:empty + .family-marks { margin-inline-start:0; }
     .family-sample[data-loading] { visibility:hidden; }
     small { letter-spacing:.12em; text-transform:uppercase; }
   </style>
@@ -41,6 +47,8 @@
   </header>
   <section aria-labelledby="family-title">
     <h2 id="family-title">Familia completa</h2>
+    <label class="preview-label" for="preview-input">Texto de prueba</label>
+    <input class="preview-input" id="preview-input" type="text" value="mangrovex" spellcheck="false">
     <div class="family-scroll" role="region" aria-labelledby="family-title" tabindex="0">
       <table class="family-table" aria-labelledby="family-title">
         <thead><tr><th scope="col">Peso</th><th scope="col">Recta</th><th scope="col">Cursiva</th></tr></thead>
@@ -70,6 +78,11 @@
   });
   const weights = ['Thin', 'ExtraLight', 'Light', 'Regular', 'Medium', 'SemiBold', 'Bold', 'ExtraBold', 'Black'];
   const family = document.querySelector('#family');
+  const previewInput = document.querySelector('#preview-input');
+  const previews = [];
+  previewInput.addEventListener('input', () => {
+    for (const preview of previews) preview.textContent = previewInput.value;
+  });
   for (const [index, weight] of weights.entries()) {
     const row = document.createElement('tr');
     const heading = document.createElement('th');
@@ -82,7 +95,14 @@
       const sample = document.createElement('span');
       sample.className = 'family-sample';
       sample.dataset.loading = '';
-      sample.textContent = 'mangrovex\u2002\uE000\u2002\uE001';
+      const preview = document.createElement('span');
+      preview.className = 'family-preview-text';
+      preview.textContent = previewInput.value;
+      previews.push(preview);
+      const marks = document.createElement('span');
+      marks.className = 'family-marks';
+      marks.textContent = '\uE000\u2002\uE001';
+      sample.append(preview, marks);
       cell.append(sample);
       row.append(cell);
       const face = new FontFace('Mangrovex-' + style, 'url(../build/fonts/woff2/Mangrovex-' + style + '.woff2)');
