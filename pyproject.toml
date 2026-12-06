@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "mangrovex-build"
+version = "0.1.0"
+description = "Reproducible build pipeline for the Mangrovex type family"
+requires-python = ">=3.10"
+dependencies = [
+  "fonttools[woff]>=4.55",
+  "freetype-py>=2.3",
+  "uharfbuzz",
+]
+
+[project.optional-dependencies]
+trace = ["pillow", "vtracer>=1.0"]
+test = [
+  "pytest>=8.0",
+  "fontbakery>=1.0",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+pythonpath = ["scripts"]
+
+[tool.setuptools]
+packages = []

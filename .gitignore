@@ -1,0 +1,12 @@
+.venv/
+build/
+dist/
+*.egg-info/
+__pycache__/
+.pytest_cache/
+.fontbakery/
+.DS_Store
+
+# Los binarios originales se incorporan localmente y no se modifican.
+sources/*.ttf
+!sources/README.md

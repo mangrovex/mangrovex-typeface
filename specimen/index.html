@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mangrovex v0.1.0</title>
+  <style>
+    @font-face { font-family: Mangrovex; src: url('../build/fonts/woff2/Mangrovex-Regular.woff2') format('woff2'); }
+    :root { color-scheme: light; --ink:#13241d; --paper:#f2eadb; --accent:#d45f35; }
+    * { box-sizing:border-box; }
+    body { margin:0; background:var(--paper); color:var(--ink); font-family:system-ui,sans-serif; }
+    main { max-width:1100px; margin:auto; padding:4vw; }
+    header { border-bottom:2px solid var(--ink); padding-bottom:2rem; }
+    h1,.mangrovex { font-family:Mangrovex,sans-serif; }
+    h1 { font-size:clamp(4rem,14vw,10rem); line-height:.8; margin:.4em 0 .2em; }
+    .glyphs { font-family:Mangrovex; font-size:clamp(5rem,18vw,13rem); line-height:1; letter-spacing:.02em; }
+    .ligature { font-family:Mangrovex; font-variant-ligatures:common-ligatures; font-size:clamp(4rem,14vw,10rem); color:var(--accent); }
+    .sizes { font-family:Mangrovex; }
+    .sizes p { margin:.3em 0; }
+    small { letter-spacing:.12em; text-transform:uppercase; }
+  </style>
+</head>
+<body><main>
+  <header><small>v0.1.0 · 18 variantes</small><h1>Mangrovex</h1><p>Diseño derivado de Manuel Vega Ulloa</p></header>
+  <section><h2>Glifos estructurales</h2><div class="glyphs">mwMWnNu</div></section>
+  <section><h2>Símbolos</h2>
+    <p><span class="mangrovex" style="font-size:4rem">&#xE000;</span> Árbol de circuitos · U+E000 <button type="button" data-symbol="&#xE000;">Copiar</button></p>
+    <p><span class="mangrovex" style="font-size:4rem">&#xE001;</span> Isotipo de Manexware · U+E001 <button type="button" data-symbol="&#xE001;">Copiar</button></p>
+    <output id="copy-status" aria-live="polite"></output>
+  </section>
+  <section><h2>Familia completa</h2><div id="family"></div></section>
+  <section class="sizes"><h2>Escala y texto</h2><p style="font-size:64px">Mangrovex explora el manglar.</p><p style="font-size:32px">Un bosque anfibio conecta tierra, río y mar.</p><p style="font-size:18px">El espécimen permite revisar ritmo, arcos, contraformas y la flecha oculta.</p></section>
+</main>
+<script>
+  document.querySelectorAll('[data-symbol]').forEach(button => {
+    button.addEventListener('click', async () => {
+      const status = document.querySelector('#copy-status');
+      try {
+        await navigator.clipboard.writeText(button.dataset.symbol);
+        status.textContent = 'Símbolo copiado.';
+      } catch {
+        status.textContent = 'Selecciona el símbolo y cópialo manualmente.';
+      }
+    });
+  });
+  const weights = ['Thin', 'ExtraLight', 'Light', 'Regular', 'Medium', 'SemiBold', 'Bold', 'ExtraBold', 'Black'];
+  for (const [index, weight] of weights.entries()) {
+    for (const italic of [false, true]) {
+      const style = italic ? (weight === 'Regular' ? 'Italic' : weight + 'Italic') : weight;
+      const title = document.createElement('h3');
+      title.textContent = style + ' · ' + (index + 1) * 100;
+      const sample = document.createElement('p');
+      sample.textContent = 'n N  m w M W  u  ex — Mangrovex';
+      sample.style.cssText = 'font-size:clamp(1.7rem,5vw,3.5rem);margin:.3em 0 1em';
+      document.querySelector('#family').append(title, sample);
+      const face = new FontFace('Mangrovex-' + style, 'url(../build/fonts/woff2/Mangrovex-' + style + '.woff2)');
+      face.load().then(loaded => {
+        document.fonts.add(loaded);
+        sample.style.fontFamily = loaded.family;
+      }).catch(() => { sample.textContent = 'No se pudo cargar ' + style; });
+    }
+  }
+</script>
+</body></html>
