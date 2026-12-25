@@ -1,0 +1,127 @@
+/* Mangrovex v0.1.0 · SIL Open Font License 1.1 · OFL.txt */
+@font-face {
+  font-family: Mangrovex;
+  src: url("../build/fonts/woff2/Mangrovex-Thin.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 100;
+  font-display: swap;
+}
+@font-face {
+  font-family: Mangrovex;
+  src: url("../build/fonts/woff2/Mangrovex-ThinItalic.woff2") format("woff2");
+  font-style: italic;
+  font-weight: 100;
+  font-display: swap;
+}
+@font-face {
+  font-family: Mangrovex;
+  src: url("../build/fonts/woff2/Mangrovex-ExtraLight.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 200;
+  font-display: swap;
+}
+@font-face {
+  font-family: Mangrovex;
+  src: url("../build/fonts/woff2/Mangrovex-ExtraLightItalic.woff2") format("woff2");
+  font-style: italic;
+  font-weight: 200;
+  font-display: swap;
+}
+@font-face {
+  font-family: Mangrovex;
+  src: url("../build/fonts/woff2/Mangrovex-Light.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 300;
+  font-display: swap;
+}
+@font-face {
+  font-family: Mangrovex;
+  src: url("../build/fonts/woff2/Mangrovex-LightItalic.woff2") format("woff2");
+  font-style: italic;
+  font-weight: 300;
+  font-display: swap;
+}
+@font-face {
+  font-family: Mangrovex;
+  src: url("../build/fonts/woff2/Mangrovex-Regular.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: Mangrovex;
+  src: url("../build/fonts/woff2/Mangrovex-Italic.woff2") format("woff2");
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: Mangrovex;
+  src: url("../build/fonts/woff2/Mangrovex-Medium.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+}
+@font-face {
+  font-family: Mangrovex;
+  src: url("../build/fonts/woff2/Mangrovex-MediumItalic.woff2") format("woff2");
+  font-style: italic;
+  font-weight: 500;
+  font-display: swap;
+}
+@font-face {
+  font-family: Mangrovex;
+  src: url("../build/fonts/woff2/Mangrovex-SemiBold.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+}
+@font-face {
+  font-family: Mangrovex;
+  src: url("../build/fonts/woff2/Mangrovex-SemiBoldItalic.woff2") format("woff2");
+  font-style: italic;
+  font-weight: 600;
+  font-display: swap;
+}
+@font-face {
+  font-family: Mangrovex;
+  src: url("../build/fonts/woff2/Mangrovex-Bold.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: Mangrovex;
+  src: url("../build/fonts/woff2/Mangrovex-BoldItalic.woff2") format("woff2");
+  font-style: italic;
+  font-weight: 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: Mangrovex;
+  src: url("../build/fonts/woff2/Mangrovex-ExtraBold.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 800;
+  font-display: swap;
+}
+@font-face {
+  font-family: Mangrovex;
+  src: url("../build/fonts/woff2/Mangrovex-ExtraBoldItalic.woff2") format("woff2");
+  font-style: italic;
+  font-weight: 800;
+  font-display: swap;
+}
+@font-face {
+  font-family: Mangrovex;
+  src: url("../build/fonts/woff2/Mangrovex-Black.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: Mangrovex;
+  src: url("../build/fonts/woff2/Mangrovex-BlackItalic.woff2") format("woff2");
+  font-style: italic;
+  font-weight: 900;
+  font-display: swap;
+}
