@@ -12,4 +12,8 @@ font_count=$(find "$site/fonts" -maxdepth 1 -type f -name '*.woff2' | wc -l)
 test "$font_count" -eq 18
 
 sed 's|\.\./build/fonts/woff2/|./fonts/|g' specimen/index.html > "$site/index.html"
+sed 's|\.\./build/fonts/woff2/|./fonts/|g' specimen/mangrovex.css > "$site/mangrovex.css"
+for font in "$site"/fonts/*.woff2; do
+  grep -Fq "./fonts/$(basename "$font")" "$site/mangrovex.css"
+done
 cp OFL.txt "$site/OFL.txt"
