@@ -16,10 +16,10 @@
     .download-link:hover { background:var(--paper); color:var(--ink); }
     .download-link:focus-visible { outline:2px solid var(--ink); outline-offset:4px; }
     h1,.mangrovex { font-family:Mangrovex,sans-serif; }
-    h1 { font-size:clamp(4rem,14vw,10rem); line-height:.8; margin:.4em 0 .2em; }
-    .glyphs { font-family:Mangrovex; font-size:clamp(5rem,18vw,13rem); line-height:1; letter-spacing:.02em; }
-    .ligature { font-family:Mangrovex; font-variant-ligatures:common-ligatures; font-size:clamp(4rem,14vw,10rem); color:var(--accent); }
-    .sizes { font-family:Mangrovex; }
+    h1 { font-size:min(14vw,10rem); line-height:.8; margin:.4em 0 .2em; }
+    .glyphs { font-family:Mangrovex; font-size:min(12vw,13rem); line-height:1; letter-spacing:.02em; }
+    .ligature { font-family:Mangrovex; font-variant-ligatures:common-ligatures; font-size:min(14vw,10rem); color:var(--accent); }
+    .sizes { font-family:Mangrovex; overflow-wrap:anywhere; }
     .sizes p { margin:.3em 0; }
     .family-scroll { overflow-x:auto; }
     .family-scroll:focus-visible { outline:2px solid var(--ink); outline-offset:4px; }
@@ -82,7 +82,7 @@
     <p><span class="mangrovex" style="font-size:4rem">&#xE001;</span> Isotipo de Manexware · U+E001 <button type="button" data-symbol="&#xE001;">Copiar</button></p>
     <output id="copy-status" aria-live="polite"></output>
   </section>
-  <section class="sizes"><h2>Escala y texto</h2><p style="font-size:64px">Mangrovex explora el manglar.</p><p style="font-size:32px">Un bosque anfibio conecta tierra, río y mar.</p><p style="font-size:18px">El espécimen permite revisar ritmo, arcos, contraformas y la flecha oculta.</p></section>
+  <section class="sizes"><h2>Escala y texto</h2><p style="font-size:min(14vw,64px)">Mangrovex explora el manglar.</p><p style="font-size:32px">Un bosque anfibio conecta tierra, río y mar.</p><p style="font-size:18px">El espécimen permite revisar ritmo, arcos, contraformas y la flecha oculta.</p></section>
 </main>
 <script>
   document.querySelectorAll('[data-symbol]').forEach(button => {
