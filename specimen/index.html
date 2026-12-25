@@ -12,6 +12,8 @@
     button, input { font-family:inherit; }
     main { max-width:1100px; margin:auto; padding:4vw; }
     header { border-bottom:2px solid var(--ink); padding-bottom:2rem; }
+    h1 a, .sizes a, .family-preview-text a { color:inherit; text-decoration:none; }
+    :is(h1,.sizes,.family-preview-text) a:is(:hover,:focus-visible) { text-decoration:underline; }
     .download-link { display:inline-flex; align-items:center; min-height:44px; padding:.5rem 1rem; border:2px solid var(--ink); border-radius:.4rem; background:var(--ink); color:var(--paper); font-weight:650; text-decoration:none; }
     .download-link:hover { background:var(--paper); color:var(--ink); }
     .download-link:focus-visible { outline:2px solid var(--ink); outline-offset:4px; }
@@ -47,9 +49,9 @@
 <body><main>
   <header>
     <small>v0.1.0 · 18 variantes</small>
-    <h1>Mangrovex</h1>
+    <h1><a href="https://mangrovex.github.io/">Mangrovex</a></h1>
     <p>Diseño derivado de Manuel Vega Ulloa</p>
-    <a class="download-link" href="https://github.com/mangrovex/mangrovex-typeface/releases/download/v0.1.0/Mangrovex-v0.1.0-final-con-simbolos.zip">Descargar Mangrovex v0.1.0 (ZIP)</a>
+    <a class="download-link" href="https://github.com/mangrovex/mangrovex-typeface/releases/download/v0.1.0/Mangrovex-v0.1.0-final-con-simbolos.zip">Descargar la familia v0.1.0 (ZIP)</a>
   </header>
   <section aria-labelledby="family-title">
     <h2 id="family-title">Familia completa</h2>
@@ -82,7 +84,7 @@
     <p><span class="mangrovex" style="font-size:4rem">&#xE001;</span> Isotipo de <a href="https://www.manexware.com/">Manexware</a> · U+E001 <button type="button" data-symbol="&#xE001;">Copiar</button></p>
     <output id="copy-status" aria-live="polite"></output>
   </section>
-  <section class="sizes"><h2>Escala y texto</h2><p style="font-size:min(14vw,64px)">Mangrovex explora el manglar.</p><p style="font-size:32px">Un bosque anfibio conecta tierra, río y mar.</p><p style="font-size:18px">El espécimen permite revisar ritmo, arcos, contraformas y la flecha oculta.</p></section>
+  <section class="sizes"><h2>Escala y texto</h2><p style="font-size:min(14vw,64px)"><a href="https://mangrovex.github.io/">Mangrovex</a> explora el manglar.</p><p style="font-size:32px">Un bosque anfibio conecta tierra, río y mar.</p><p style="font-size:18px">El espécimen permite revisar ritmo, arcos, contraformas y la flecha oculta.</p></section>
 </main>
 <script>
   document.querySelectorAll('[data-symbol]').forEach(button => {
@@ -120,9 +122,20 @@
   }
   trackingInput.addEventListener('input', updateTracking);
   updateTracking();
+  function renderPreview(preview) {
+    const text = previewInput.value;
+    const parts = text.split(/(?<![\w@.\/-])(mangrovex)(?![\w@\/-]|\.\w)/gi);
+    preview.replaceChildren(...parts.map((part, index) => {
+      if (index % 2 === 0) return part;
+      const link = document.createElement('a');
+      link.href = 'https://mangrovex.github.io/';
+      link.textContent = part;
+      return link;
+    }));
+  }
   const previews = [];
   previewInput.addEventListener('input', () => {
-    for (const preview of previews) preview.textContent = previewInput.value;
+    for (const preview of previews) renderPreview(preview);
   });
   for (const [index, weight] of weights.entries()) {
     const row = document.createElement('tr');
@@ -138,7 +151,7 @@
       sample.dataset.loading = '';
       const preview = document.createElement('span');
       preview.className = 'family-preview-text';
-      preview.textContent = previewInput.value;
+      renderPreview(preview);
       previews.push(preview);
       const marks = document.createElement('span');
       marks.className = 'family-marks';
